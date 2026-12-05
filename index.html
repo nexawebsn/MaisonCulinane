@@ -330,6 +330,8 @@ body.co>*:not(#bg):not(#checkout):not(script){display:none!important}
 .flogo{display:block;width:84px;height:84px;object-fit:cover;border-radius:50%;border:2px solid #f0d38f;margin:0 auto 6px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .clab{font:600 12px var(--sans);letter-spacing:4px;text-transform:uppercase;color:#f0d38f;margin-top:10px}
 .clab+.soc{margin-top:8px}
+.mqt{animation:none!important;display:flex;width:max-content;will-change:transform}
+.mq{overflow:hidden!important;touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -504,6 +506,12 @@ var AVIS=[
 "Belles senteurs et petits prix, je recommande Maison Culinane.",
 "La crème parfumée Bianco est douce et le parfum reste longtemps."];
 (function(){var h=AVIS.map(function(a){return '<div class="av"><div class="st">★★★★★</div><p>“'+a+'”</p></div>'}).join("");document.getElementById("mqt").innerHTML=h+h})();
+(function(){var tr=document.getElementById("mqt"),mq=tr.parentNode,x=0,paused=false,last=0,v=42,tm;
+function step(ts){var dt=last?Math.min((ts-last)/1000,.1):0;last=ts;if(!paused&&tr.scrollWidth){x-=v*dt;var half=tr.scrollWidth/2;if(-x>=half)x+=half;tr.style.transform="translate3d("+x+"px,0,0)"}requestAnimationFrame(step)}
+function hold(){paused=true;clearTimeout(tm)}function go(d){clearTimeout(tm);tm=setTimeout(function(){paused=false},d||600)}
+mq.addEventListener("touchstart",hold,{passive:true});mq.addEventListener("touchend",function(){go(900)},{passive:true});mq.addEventListener("touchcancel",function(){go(900)},{passive:true});
+mq.addEventListener("mouseenter",hold);mq.addEventListener("mouseleave",function(){go(100)});
+requestAnimationFrame(step)})();
 function setC(c){cur=c;draw()}
 function zoom(s){document.getElementById("lbi").src=s;document.getElementById("lb").classList.add("on")}
 function add(i){var p=P[i],s="";
