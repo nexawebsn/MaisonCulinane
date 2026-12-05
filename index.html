@@ -312,6 +312,24 @@ body.co>*:not(#bg):not(#checkout):not(script){display:none!important}
 .dispo{background:linear-gradient(135deg,#fffdf7,#f6e7bb 55%,#e9cb7f);color:#7a5412;border:1px solid #d9b36a;border-left:0;box-shadow:0 4px 12px rgba(0,0,0,.28)}
 .dispo:before{background:#b8893a}
 .dispo.off{background:linear-gradient(135deg,#fafafa,#e3e0dc);color:#6b625c;border-color:#bdb7b0}.dispo.off:before{background:#9a928b}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqt{display:flex;width:max-content;animation:mq 45s linear infinite}
+.mq:hover .mqt,.mq:active .mqt{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.av{width:290px;padding:6px 26px;text-align:center;color:#fff8f0;border-right:1px solid rgba(240,211,143,.5);flex:none}
+.av .st{color:#f0d38f;letter-spacing:3px;font-size:16px}
+.av p{margin:8px 0 10px;font:500 italic 18px/1.4 var(--serif);color:#fff8f0}
+.av b{display:block;font:600 14px var(--sans);letter-spacing:1px;color:#fff8f0}
+.av span{font-size:12px;color:#f0d38f;letter-spacing:1px;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none}.mq{overflow-x:auto}}
+@media(max-width:700px){.av{width:240px;padding:6px 18px}.av p{font-size:16px}}
+.soc{display:flex;justify-content:center;gap:14px;margin:14px 0 10px}
+.soc a{width:48px;height:48px;border-radius:50%;border:1.5px solid #f0d38f;color:#f0d38f;display:grid;place-items:center;transition:background .2s,color .2s,transform .2s}
+.soc a:hover{background:#f0d38f;color:#4a0d21;transform:translateY(-2px)}
+.soc svg{width:22px;height:22px}
+.flogo{display:block;width:84px;height:84px;object-fit:cover;border-radius:50%;border:2px solid #f0d38f;margin:0 auto 6px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.clab{font:600 12px var(--sans);letter-spacing:4px;text-transform:uppercase;color:#f0d38f;margin-top:10px}
+.clab+.soc{margin-top:8px}
 </style>
 </head>
 <body>
@@ -348,6 +366,11 @@ body.co>*:not(#bg):not(#checkout):not(script){display:none!important}
   <div class="tags" id="tags"></div>
 </section>
 
+<section id="avis">
+  <div class="sh"><div class="sc">Elles nous font confiance</div><h2>Avis clients</h2></div>
+  <div class="mq"><div class="mqt" id="mqt"></div></div>
+</section>
+
 <section id="commander">
   <div class="sh"><div class="sc">Simple et rapide</div><h2>Comment commander</h2></div>
   <div class="steps">
@@ -357,19 +380,27 @@ body.co>*:not(#bg):not(#checkout):not(script){display:none!important}
   </div>
 </section>
 
-<footer>
+<footer id="contact">
+  <img class="flogo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACMAIwDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABgIDBAUHCAEA/8QARBAAAQMDAgMFBAYGBwkAAAAAAQIDBAAFEQYhEjFBBxNRYXEUIoGRIzJCUqHBFRYkYnKCCDNDkqKx0TQ3U5OywuHw8f/EABkBAAMBAQEAAAAAAAAAAAAAAAECAwAEBv/EACURAAICAgIDAAAHAAAAAAAAAAABAhEDIRIxBCJBEyMyUWFx8P/aAAwDAQACEQMRAD8AhtinkpONutIbBqS2Nq8+emEto2qSy2TXrLRJx1qzhRFLxhNYA1Ea97GKtGEGpUeEAnOKlNxQOlABGGQK8UFq6HFWAYAG4FV17kuRixHjAGRKcSyzn76jgfLOfQGg3WwDiGd96lMtY3NLigSILUgD3jlDg+64hRSsfBSTXyyRWUrNRLjqSnnUkyUp61SreIzg0hLq1KA3o0AtJUvKCE1VmOt9zJB3qdFjKXuqp/C20BsM0TCLZBS3gqTV62gBIAqtiOd4oY5VatjAANYUUmnU5xTYIB5Coj89LbhT4edYFGHNjOKlspIIpltHlVjFa4gNqxcfhsFZBxtRDb44SgZFRLdGwRmrhpISMdKABaEJxgCvFrSkYxXy1BKagPLUpflWFJK5KUpKlEBIob0zK/WPWUiYSBFtrKiwn99RKAr12UflVzIjLeiuISrBUNqBdPM6j0vqh5yNZn7lDkgtrQ0QlWCriGM7ApOcHkQd8VPIroeLqw1sE4/rhdrVwER5LYnJz9l7HC5jyVw59TVq+kA4qJBtDjOoZF4kpLCywGW2OMKKc7qKiNuZwAM8ifCpzmCd60FSBJ2Qlt5OMZp+LH3yRTgbSDk0suBA6CqiEnvEtN9KguyVOO4HKmZL5UeEGlW5vjXkjNYxd2pOAFGrhBFQYiEpR0qUFAVgMW6oBBNDc5X7Qd6t7jJS00TxdKEJk4rfUrc1jAjFZKiABkmr2HBfABUwseqTVS3HccaKAcBQwc9R1FBmrtFWyU0om3ssuY+uwO6Ufinb5g0PpVJfTX47L4GzDhHiEmpfduoA7xtSc8sjGa4jvTT9ru78Bx50oG7a8lKik8sjPPofStE/o4auesOsf0JcJB/Rl5UlrK1bNSOTa9+Wc8B/iHhXS/H9eSdjvHq4s6XWjiplbYByamPYQSMEEHrUV08XKuUieJUEmhjWupXY7bUFqO8ylbzeZRUODZQISU8wCQBn4daJQgmmJtoizy2JbQcQlQVw+JBBH4gUJK1QU6ZZxriu5Q0THra5bnnBlTC3Arn1GNxnwO46004QDUhwFRK1HJO9BPavqs6X04p2IA5dJSu4gtc8uH7RHgkb/IdaaMW9ASvSCxTrZQVe0xBglJ4pCEkEcwQTsajOyYwB47jbk45kzWhj/FXJIStaQ86vvXF5Li1e8VqO5JPU5yc1q/ZRoKG7aI9+vEdqS9J+kjtONgobRnAVg7FR578hirzxRgrbO3L4scUFJs1xlUR9QDFwgPqIyEsy21k+gSok1YQ1IbwKp4bDcYYaSlONgEpAAHwqSl0jrUThCJuSAnnSnJYSjnQ+JSkj61Nuylq5q2rGJk18yF8PFtSWrYhSAopzUJpaivxNXMZbncjGawAbischw01qCMhUIq4RkVZtp4fCoV/WPYlClXZRnN+vrGq5aruyWEZcjwW32wOZ+kUCPiPyoIhKS6kJ4iFJ+qoHB/8AorcbJFEvtJvAUniAtDeR6vqrL+0fT7mndSlTSCmLKJcbI5JV9pP5/Gu7Bk3xZfDPi6Ol+yzU6tXaNjT33Au4Rz7NOHUuJGy/504V68XhRYho9etcvdh2rhpjXTCJrxTarolMWUSfdbJP0bp/hUd/3VKrq9TZbUUqGCNiK582PhInnhxlroipZG4xXyhwU+tYAz0qBLf6CpEhMmT3aCSoJABJz0rD7g69q2bd9bOkm2QGnYlnSeSuFJ7x4ep2Hr5UVdq9zmykwtG2dzhud8WWSsH+pYH9Y4fAYyPnUjUtri2rRSrPb0cEWLDW00DzwEHc+ZOSfMmnXqv7GjpWc+wnQqIkII95IO/pXWsaE1BgxoTaQER2UNJA8EpA/KuZezbQ1yvUZm63d82aypAPfuDDj4HPu0nmP3jtXQjmoLhc5al2CzARlK92XclEBQ8UtIwT6kgVTyZxclFfDr8rMskYpFwUHGwplaTTsVy/Iby/KiqV4N21oD4A5P41ElXO5sZLtug3BA5pZBiv48gSptR8vdrm5UcVCt6U22VqAryxT7TfQoW6QpEhCuBcWSnu3kKHNJSeZ8uflV/DtjnHwltWRzGKZSTA1QxboGVZNEDERKWwMAfCkRmktjB2NSO9SnbNEABreGagXlRXENOtBSzvSLwjEIkeNAoB3ZzHS52kag4hkfodgfN9f+lJ7VdKpv1hkxEpAktjvIyvBwcvgeXxqR2a/wC8XUZHIWqID/zXDRheGwtvI5ijbUrQW+jjllSk8TTySHE5SpKuYPIg11p2HawGqdBsolO8d0tfDFl5O7iQPo3PikYPmk+Nc99tFgNo1ILvHRwxpxysAbJdHP5jf5192NasGlNZMTZDpTbpY9lnDoG1EYX/ACKwr0z413TX4uO0dD/NhX06xkPEnHIVWXKU1FjOyX3A200krWo8kpAyTUpwHiOSD6HY1nfaW5J1BdbZoC2rUh66ucU1xHNmIjdxXxxgePLrXDHZyJWzzssjO3qdcu0Ge2oLuRMe2IWN2YiDjI8Coj8D41fauudqt0ZX6Sw6rkGeYz+9jn/COfXAr3UN6jWlpiyaeZC30IDDTbOD3QSMBKemQBurkn1rLbu+sznkyXEvLbJQtQ3SFZ3Cc8xnmTuog52wKhPK5vXRZRX0P9Dpf1fLfud3ij2WMpCIjauRI3yUjbAGMDGBnYda0qNFSnfG9VWgbV7BpqE0U4WtsOrz95W/+WKKEMKCUq4dlDIPiKeCSRPI7kRu7A2xUSfAakNkKT73Q1P9ohB0trlI4wcEAFWD54pchst4yQpJGUqHIinEpoynWVrkx3xcISAZzKeHfk+2P7NX/aeaT5EirnQOo5dxm2hK7hKejOPpIbccOxBxhQPUHp5Ve32J7S0SE5IoF0/Ecs/aJb0p/wBlnyA6hP3HkkBY+IKVeoVUMsF+pFYytUzW5MjhXtimFOuqOcUtLKlu5IqWiMnG4q6IgIyeE74qLeXcxiBS1u49ahXJzijmshwb7MlK/XnVSzn3YcJPzLho6dysEHkaC+zJsK1Xq53wat6f8Lpo5I2ovv8A37BkAPaLp5u92KVb1pwpactKx9VY3SfnXMwS7GkuxJDZQ62ooWhXQjYiuyLkxxtE46VhvaBoBVw1e3cm5ke2wpKeKS+9vhScDKEDdZI6DAyNyKvgzKF8uhscuLNE7ENWrv2g/ZZCy7cLRiO5vlS2sHul/AApJ/dGedV9jTdk367y4Dzcm83UBp1afqQooPuthfMA7FRG6iMJ2ySHoulusDrel9JQyuZNdbacdUsF59RIx3igPdTncIGw54J96t/0/Y4tuiBiK0lAJ4lqGSVq6qJOSSfMmufLc26VRY0mk+QITbexpjT8mWhXezS1776hgqPRIH2U5IwkfHJ3oNtVsVKnwoakcanHkNqWfEkZrQO1hIZtsdvo5IaSf7wP5VU6Ajpc1PbNsqD/ABc/DJ/KuXM6aihsW02axdnRbrTIkt+73LalJ/lGfyoJg3K8RLVbzb7k6UOQ2nHW3EhbaittJUcHkck7jFF+qmy7aXmSNloUkjyIxWY6fnSDZExJC/2qzgR5ScYJYye6eHinfhJ6EDxrpjpoXBXLYY6ffMtamHoiY0lCeJIbUSh0dcZyQQN8ZORnHLFGIQf0fGBOfo/zNA1plg93IaUO+bUFJ25Ef+/jRy9MjMWlmUo/REHu0jng+8B8AfwppD509JDKI3GSCNqppmn1u3OA80hAMO4NSwpW3uDIWkeZSo/ECq2961nNrSxbg00sqCcIZDiznkBkHJPgKIdOyL+7HL95WyjiP0bQbT3mP31DYegG3iaWST0RlCWPbLk8KSVeNIVISDiokuVhNVTstfGdzRJAmSSKj3AERyfCpSQRtVXfnZqIyw0tpDfgpoKPzNEchdkh7+/azS2klSXoKCnG+zTn+tFV4u1qtAxcp7LDh+qznidV6IGVH5Vl3ZDcHdTai1JB9tUwngQ823GAY79DaihSllvBWQFJPvE4BNaVbtNW6GolmI0hZPvKSgAk+Z61sialQ8001ZSv3q+3clqxWsw2Vbe1zh72PFLYz+ND2rNISX7XLS5cJT9wdbITJUvBScbcIH1f88da1diKhtICUgY8qbuFuEtvCQAfGlSp2Jy+HPX9GTTrty1nJny2SEWZBzkf268pA9QAs/AV1JHZCEiqXSGnbbp1mYmC1wuT5RlSFfecKQNvAYHLzPjV6T/5qmSfOVhnNyM97ZUEWZUkDIjqS6fRKgT+GaoezSUlOrrWtShwKf4B/MkgfiRRzriMiXb3GVgKQtBSR4g7VilolSrRc/ZySJEF1PDn7QByhXoQB+NcmePUimJ6cTpGeA6hSFVneprI4mai4QHFRZrJJbeQAfVKgdlJI2KTsRR8qWzcIce5xCDHmNh5vHQHmn1ByPhUZyMHwQtOQasnaI9GeWSUl2Wl5tkRXQ6GZUVBJSysglJQTuW1AEpzuCFJPLJIdQXPurHGW6vCW45Jwdt1q3+QFU2pbcbbfYsxrIS4Sw4kfbH10/EKR+Jq8g2xF+1I224kKttnCEP+D0hIBDfmEnKleqR1p3LR1xyenJ/CX2e6fWwym+3Rv9tfTxMIUN2Wz4j7xHPwGB40TTX8JIBpcp/GTzNVL7ilqxSpHJKTk7Yh14qNIDJWOLOK8bSFqC0kKB5EHINTW04TjFMADZUmPEjKkSnQ00kgFRSpWCeQwkE/hWU9qGs7nOiOWvTVku6kryl2Y5DW2OHqEJIzv9448hWsFgrOeJQ9Diki1NuKyoFRzzJoxlTsdHMmkHNXaa1BGvFqtVxblR1ZSTFUpKgRgpUOqSCQR1Bro7TnaRZrow2LjZ75Y5hA7xD1vedYz4pcSknHkoA+Zq2ZsscfYFTI9oYQQrhJx0zTZMvPtFJ5eaqSLOA/GlxUSoj6XmV5CVBKk8ueygCPlUpAAPSmGsgAHOAMCn078udTID6SE714tYxikZVjBpO6t6xiJc2UvsKQRWV6505IccE+ClPtjII4TsHUdUE/iD0PxrXVIyN6gzICZCTkb0O1TCnQBdkmtYkFpzT95UpiIpziQ44PehOnmFjnwK2yRyO4yCa1osKaUAoApUApKkkEKSeRBGxB8RWX6j0UxNdEhTa0PI2Q80eFafj4eRyK80/J1dptJjw7gxOhA5TFmtHhHjgp5H+EJqaTh1tDupbCDUZenauiW+3JQXoqe/UtQyllZHChah1CQVKx9o8I5E4KbbEi2m2tQYQIabBJKjlS1E5UtR6qJJJPiaDoGrH4CHOLRZdfeWVuvR7inLiz1Vxpz5eVOL1TqSZtB0vBhqPJc2cp0f3W0jPzoxdgafQUSnOIKOcBIJJzsB4nwFD6JovBLdvWr2LOHZaTgO+KGj1HQr5dE5O4jCy3C64VqSeZreeIQ22wzFB82x9f+cqogZYCMJAASAAABsKfsToXFbSgBKUhCQMJSBgAeAqa2MJplKcb04lW1EwMss53qa22EjOKU2hIxtSl7A4oDMo52p7db9U2uwS2n23rmVIjP+73fGBkIVvkE8htuakXvUkC03q0Wlxp96VdXywwlvGEnBPEok7DY+JoG7ZWULs1yl7pkQYHtcZxOym3W3UqSofEUjUElybqnRFzdCRIfvrAWUjAA9lCsDwGXFH41WME0mA1tHXwqDH1Bal6r/VnviLh7GZYTj3SkKAKQfvAEKx4b1PwMgVh+pLvNYumn720tCJrN9SUrCBul5zunEHqUlGBjPQUsI8mY3ggA+VUlj1JGuuprtYWYslt+1oaW84sp4FBzJTw4OehzkDFXz6QlagOiiKANBDHa5rvH/Bgf9K60VaZkguvN0jW56DGWFOSZ7xZjMpIBWoJK1bnYAJSST8sk17apwnpkJMV+M7Hd7paHQN/dCgpJBwUkHnt1GNqqu0LTlt1Fa0In9+hyMvvo7zDpbcZcA2UlQ3Boc7DtQ3i9afu7N3mrmuW25qiNSHQO9W2EgjjIwFEZ54z45o8fWzJBZNvsJq8foVhpyZPDPfutNYAZbJwFLUdk5OwG5ODtjeosK822fc5VsLK49wjIS4uO8BlTajgOII2UnO2RuDsQNsiWiVlfaj2gLX7y+/hgKPMDuTt6U3cxjtwsCgSCq0TOLB+sNtj5da3FXX8BoIdYX+Dpm3i4zIcp6MFpS4YyApTYJ+sRkEgczjfAq3TOiiFDmwkC4Rpa2ktOsLTwkOEBK8k7jf1qvvLaHnbehwBSVTUAgjYjCqDdCFVk7QbvouCpQszC4lwjMrOTHcW+gKSg9EHOeHoeWN60YpoCNcDOD6UsN7Zp9IGKQvbYUgBlY8KaKlA9aW6edNK51jH/9k=" alt="Logo Maison Culinane">
   <div class="sc">Maison Culinane</div><small>L’art de la senteur</small><br>
   Dakar, Sénégal<br>
-    © 2026 Maison Culinane Parfums
+    <div class="clab">Contact</div>
+  <div class="soc">
+    <a href="https://www.instagram.com/maisonculinane.sn_/" target="_blank" rel="noopener" aria-label="Instagram Maison Culinane" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
+    <a href="https://www.tiktok.com/@maisonculinane.sn" target="_blank" rel="noopener" aria-label="TikTok Maison Culinane" title="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+  </div>
+  © 2026 Maison Culinane Parfums
 </footer>
 
 <div id="veil" onclick="closeCart();closeMenu()"></div>
 <aside id="menu"><h3><span>Menu</span><button class="x" onclick="closeMenu()">×</button></h3>
-<a href="#top" onclick="closeMenu()">Accueil</a><a href="#produits" onclick="closeMenu()">Nos produits</a><a href="#senteurs" onclick="closeMenu()">Nos senteurs</a><a href="#commander" onclick="closeMenu()">Comment commander</a></aside>
+<a href="#top" onclick="closeMenu()">Accueil</a><a href="#produits" onclick="closeMenu()">Nos produits</a><a href="#senteurs" onclick="closeMenu()">Nos senteurs</a><a href="#avis" onclick="closeMenu()">Avis clients</a><a href="#commander" onclick="closeMenu()">Comment commander</a></aside>
 <div id="tabs">
+<a href="#produits"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Produits</a>
 <a href="#senteurs"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>Senteurs</a>
 <a class="home" href="#top"><span class="bub"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></span>Accueil</a>
-<a href="#produits"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Produits</a>
+<a href="#avis"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Avis</a>
+<a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Contact</a>
 </div>
 <button id="up" aria-label="Remonter en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="bgc"/><circle id="ring" cx="24" cy="24" r="21" class="pg" transform="rotate(-90 24 24)"/><path class="ar" d="M17 27l7-7 7 7"/></svg></button>
 <aside id="drawer">
@@ -465,6 +496,14 @@ function confirmOrder(){
  var w=window.open(url,"_blank");
  done.innerHTML='<div class="ok"><b>Merci '+pre+' !</b><p>Votre commande '+ref+' est prête. WhatsApp s’ouvre pour l’envoyer à Maison Culinane.</p><a class="cbtn" style="display:block;text-align:center" target="_blank" rel="noopener" href="'+url+'">Ouvrir WhatsApp</a></div>';done.scrollIntoView({behavior:"smooth"})}
 window.addEventListener("hashchange",route);
+var AVIS=[
+"Mon extrait Kayali 28 tient toute la journée, je suis fan !",
+"La brume Caramel sent tellement bon, livraison rapide et soignée.",
+"Le musk fruits rouge est devenu mon indispensable dans le sac.",
+"J’ai offert la gamme Ndakarou à ma sœur, elle a adoré.",
+"Belles senteurs et petits prix, je recommande Maison Culinane.",
+"La crème parfumée Bianco est douce et le parfum reste longtemps."];
+(function(){var h=AVIS.map(function(a){return '<div class="av"><div class="st">★★★★★</div><p>“'+a+'”</p></div>'}).join("");document.getElementById("mqt").innerHTML=h+h})();
 function setC(c){cur=c;draw()}
 function zoom(s){document.getElementById("lbi").src=s;document.getElementById("lb").classList.add("on")}
 function add(i){var p=P[i],s="";
