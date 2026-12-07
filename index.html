@@ -442,13 +442,14 @@ var EXT=["Kayali 28","Touche mystère","Libre intense","Interdit","9pm","Hypnoti
 var HUI=["Ultra mal","Liquide brun","Kayali marshmallow","Kayali lytchee","La vie est belle","Pink chiffon","Musk rouge","Musk rose","Musk pomme","Musk candy","Intense wayfarer","Club de nuit","Kayali 28"];
 var BRU=["Caramel","Eden juicy","Marshmallow","Coconut passion","Vanilla Aura","Aura","Soft","Poussière d’or","Scandal","Fruits rouges","Amouage 46","Vanilla Powder"];
 var MUS=["Lychee","Fruits rouge","Rouge","Rose","Pomme","Candy"];
+var CP=["caramel","Poussiere D'or","Casanova"]
 // [nom, catégorie, accroche, prix, image, description, senteurs]
 var P=[
 ["Huile parfumée 5 ml","Huiles & extraits","Flacon pipette",1500,"huile","Une huile parfumée concentrée dans un format compact et pratique de 5 ml. Facile à appliquer et à transporter, elle vous accompagne partout pour vos retouches parfumées au quotidien. Disponible en plusieurs références.",HUI],
 ["Extrait de parfum 20 ml","Huiles & extraits","Longue tenue",2500,"extrait","Un concentré de parfum dans un format pratique, idéal pour celles et ceux qui aiment porter leur fragrance préférée partout. Une sélection de senteurs pour révéler votre personnalité et laisser une belle empreinte.",EXT],
 ["Brume parfumée - 120 ml","Brumes","Fraîcheur au quotidien",2250,"brume","Une brume parfumée au format généreux de 120 ml, idéale pour apporter une touche de fraîcheur et de parfum à votre quotidien.",BRU],
-["Musk","Musk","Petit format",2000,"musk","Petit format, grande élégance ! Découvrez nos musks parfumés, faciles à emporter et agréables à intégrer dans votre routine quotidienne. Une petite touche parfumée pour vous accompagner partout.",MUS],
-["Crème parfumée Bianco 15 ml","Crèmes","Hydrate et adoucit",2500,"bianco","Une crème parfumée qui associe soin et plaisir olfactif. Sa texture crémeuse accompagne votre routine beauté et laisse sur la peau une délicate sensation parfumée.",null],
+["Musk","Musk","Petit format",2000,"musk","Petit format, grande élégance ! Découvrez nos musks parfumés, faciles à emporter et agréables à intégrer dans votre routine quotidienne. Une petite touche parfumée pour vous accompagner partout.",MUS,false],
+["Crème parfumée Bianco 15 ml","Crèmes","Hydrate et adoucit",2500,"bianco","Une crème parfumée qui associe soin et plaisir olfactif. Sa texture crémeuse accompagne votre routine beauté et laisse sur la peau une délicate sensation parfumée.",CP],
 ["Crème mains Donut Cheese","Crèmes","Bioaqua · 80 g",1500,"mains","Prenez soin de vos mains avec cette crème hydratante Bioaqua. Son format pratique permet de l’emporter partout pour garder les mains douces au quotidien.",null],
 ["Gamme Clean Girl","Gammes","Coffret",7000,"clean","Une collection pensée pour les amateurs de simplicité et d’élégance. La gamme Clean Girl associe un musk, une crème parfumée et un extrait de parfum à la senteur litchi. Une routine délicate pour accompagner vos journées avec une touche parfumée.",null],
 ["Gamme Ndakarou","Gammes","Coffret complet",8750,"ndak","Une routine parfumée complète pour celles et ceux qui aiment prendre soin d’eux tout en laissant une belle empreinte. La gamme Ndakarou réunit une brume parfumée, un extrait de parfum, une huile parfumée et une crème parfumée. Quatre essentiels pour prolonger votre rituel de douceur et de parfum.",null]];
@@ -458,9 +459,9 @@ function esc(s){return s.replace(/&/g,"&amp;")}
 function draw(){
  document.getElementById("chips").innerHTML=cats.map(function(c){return '<button class="chip'+(c==cur?' on':'')+'" onclick="setC(this.dataset.c)" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
  var h="";P.forEach(function(p,i){if(cur!="Tout"&&p[1]!=cur)return;
-  var ok=p[7]!==false;h+='<div class="card"><div class="ph"><img src="'+IMG[p[4]]+'" alt="'+p[0]+'" onclick="zoom(this.src)"><span class="dispo'+(ok?'':' off')+'">'+(ok?'Disponible':'Épuisé')+'</span></div><div class="info"><div class="tg">'+p[2]+'</div><h3>'+p[0]+'</h3><p>'+p[5]+'</p>'
+  var ok=p[7]!==false;h+='<div class="card"><div class="ph"><img src="'+IMG[p[4]]+'" alt="'+p[0]+'" onclick="zoom(this.src)"><span class="dispo'+(ok?'':' off')+'">'+(ok?'Disponible':'Rupture de stock')+'</span></div><div class="info"><div class="tg">'+p[2]+'</div><h3>'+p[0]+'</h3><p>'+p[5]+'</p>'
   +(p[6]?'<button class="pick'+(sel[i]?' on':'')+'" id="s'+i+'" onclick="openPick('+i+')"><span>'+(sel[i]||'Choisir une senteur')+'</span><i>⌄</i></button>':'')
-  +'<div class="buy"><div class="pr">'+f(p[3]).replace(" F CFA","")+' <small>F CFA</small></div><button class="add" '+(ok?'':'disabled ')+'onclick="add('+i+')">'+(ok?'Ajouter':'Épuisé')+'</button></div></div></div>'});
+  +'<div class="buy"><div class="pr">'+f(p[3]).replace(" F CFA","")+' <small>F CFA</small></div><button class="add" '+(ok?'':'disabled ')+'onclick="add('+i+')">'+(ok?'Ajouter':'Rupture de stock')+'</button></div></div></div>'});
  document.getElementById("grid").innerHTML=h;
 }
 function openPick(i){pk=i;document.getElementById("pt").textContent=P[i][0];document.getElementById("pq").value="";renderPick("");document.getElementById("sheet").classList.add("on")}
